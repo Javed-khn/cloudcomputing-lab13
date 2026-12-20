@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - npm install
+  build:
+    commands:
+      - npm run build
+  post_build:
+    commands:
+      - mkdir -p deploy
+      - if [ -d build ]; then cp -r build/* deploy/; else cp -r dist/* deploy/; fi
+      - cp appspec.yml deploy/
+      - cp -r scripts deploy/
+      - chmod +x deploy/scripts/*.sh
+
+artifacts:
+  base-directory: deploy
+  files:
+    - '**/*'
